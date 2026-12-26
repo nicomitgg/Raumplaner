@@ -34,7 +34,7 @@ npm run build && npm run e2e   # Ende-zu-Ende, braucht Playwright mit Chromium
 
 1. Kostenloses Konto bei Cloudflare anlegen.
 2. Unter **Storage & Databases → KV** mit **Create instance** einen Speicher `raumplaner-shares` anlegen. Dessen ID in `wrangler.toml` bei `id` eintragen, committen und pushen.
-3. Unter **Workers & Pages → Create application** dieses Repository verbinden. Name: `raumplaner`, Production branch: der Branch mit der App, Build command: `npm run build`, Deploy command: `npx wrangler deploy`.
+3. Unter **Workers & Pages → Create application** dieses Repository verbinden. Name: `raumplaner`, Production branch: `main`, Build command: `npm run build`, Deploy command: `npx wrangler deploy`.
 4. Die Adresse unter **Domains** (`https://raumplaner.<konto>.workers.dev`) in Safari öffnen, **Teilen → Zum Home-Bildschirm**.
 
 Die Menünamen bei Cloudflare können leicht abweichen. Die App ist unter ihrer Adresse öffentlich erreichbar, und jeder Besucher kann Teilen-Links anlegen. Wer das begrenzen will, richtet in Cloudflare eine Rate-Limiting-Regel für `/api/share` ein.
