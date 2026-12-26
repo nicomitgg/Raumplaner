@@ -1,0 +1,8 @@
+name = "raumplaner"
+compatibility_date = "2026-01-01"
+pages_build_output_dir = "dist"
+
+# Speicher für geteilte Projekte. Die id durch die eigene ersetzen (siehe README).
+[[kv_namespaces]]
+binding = "SHARES"
+id = "HIER_KV_ID_EINTRAGEN"
