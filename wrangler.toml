@@ -1,6 +1,17 @@
 name = "raumplaner"
+main = "worker/index.ts"
 compatibility_date = "2026-01-01"
-pages_build_output_dir = "dist"
+workers_dev = true
+preview_urls = false
+
+# Baut die App auch dann, wenn bei Cloudflare kein Build-Befehl eingetragen ist.
+[build]
+command = "npm run build"
+
+[assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
 
 # Speicher für geteilte Projekte. Bei eigener Veröffentlichung die id ersetzen (siehe README).
 [[kv_namespaces]]

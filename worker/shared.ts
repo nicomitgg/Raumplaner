@@ -1,5 +1,5 @@
 /// <reference types="@cloudflare/workers-types" />
-export interface Env { SHARES?: KVNamespace }
+export interface Env { SHARES?: KVNamespace; ASSETS: Fetcher }
 export interface Meta { deleteHash: string }
 
 export const MAX_BYTES = 24 * 1024 * 1024;

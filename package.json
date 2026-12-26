@@ -8,7 +8,7 @@
     "build": "tsc --noEmit && vite build",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "preview:cf": "npm run build && wrangler pages dev dist --port 8788",
+    "preview:cf": "wrangler dev --port 8788",
     "e2e": "node e2e/run.mjs"
   },
   "dependencies": {

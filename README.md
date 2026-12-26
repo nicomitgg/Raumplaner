@@ -30,12 +30,12 @@ npm test             # Unit-Tests
 npm run build && npm run e2e   # Ende-zu-Ende, braucht Playwright mit Chromium
 ```
 
-## Veröffentlichen mit Cloudflare Pages
+## Veröffentlichen mit Cloudflare Workers
 
 1. Kostenloses Konto bei Cloudflare anlegen.
 2. Unter **Storage & Databases → KV** mit **Create instance** einen Speicher `raumplaner-shares` anlegen. Dessen ID in `wrangler.toml` bei `id` eintragen, committen und pushen.
-3. **Workers & Pages → Create application → Pages → Connect to Git** wählen und dieses Repository verbinden. Production branch: der Branch mit der App. Build command: `npm run build`, Build output directory: `dist`.
-4. Die Adresse `https://<name>.pages.dev` in Safari öffnen, **Teilen → Zum Home-Bildschirm**.
+3. Unter **Workers & Pages → Create application** dieses Repository verbinden. Name: `raumplaner`, Production branch: der Branch mit der App, Build command: `npm run build`, Deploy command: `npx wrangler deploy`.
+4. Die Adresse unter **Domains** (`https://raumplaner.<konto>.workers.dev`) in Safari öffnen, **Teilen → Zum Home-Bildschirm**.
 
 Die Menünamen bei Cloudflare können leicht abweichen. Die App ist unter ihrer Adresse öffentlich erreichbar, und jeder Besucher kann Teilen-Links anlegen. Wer das begrenzen will, richtet in Cloudflare eine Rate-Limiting-Regel für `/api/share` ein.
 
@@ -45,4 +45,4 @@ Die Menünamen bei Cloudflare können leicht abweichen. Die App ist unter ihrer 
 - `src/arrange`: Aufstellregeln und Vorschläge
 - `src/import`: Scans und 3D-Modelle
 - `src/plan`, `src/scene`: 2D-Grundriss und 3D-Ansicht
-- `src/share`, `functions`: Verschlüsselung und Link-Speicher
+- `src/share`, `worker`: Verschlüsselung und Link-Speicher

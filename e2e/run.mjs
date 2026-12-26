@@ -48,7 +48,7 @@ const files = {
 };
 const upload = (name, buffer) => ({ name, buffer, mimeType: 'application/octet-stream' });
 
-const server = spawn('npx', ['wrangler', 'pages', 'dev', 'dist', '--port', String(PORT), '--persist-to', join(OUT, 'kv')], { stdio: ['ignore', 'pipe', 'pipe'], detached: true, env: { ...process.env, CI: '1', WRANGLER_SEND_METRICS: 'false' } });
+const server = spawn('npx', ['wrangler', 'dev', '--port', String(PORT), '--persist-to', join(OUT, 'kv')], { stdio: ['ignore', 'pipe', 'pipe'], detached: true, env: { ...process.env, CI: '1', WRANGLER_SEND_METRICS: 'false' } });
 let log = '';
 server.stdout.on('data', (d) => { log += d; }); server.stderr.on('data', (d) => { log += d; });
 for (let i = 0; ; i++) {
