@@ -2,7 +2,7 @@ name = "raumplaner"
 compatibility_date = "2026-01-01"
 pages_build_output_dir = "dist"
 
-# Speicher für geteilte Projekte. Die id durch die eigene ersetzen (siehe README).
+# Speicher für geteilte Projekte. Bei eigener Veröffentlichung die id ersetzen (siehe README).
 [[kv_namespaces]]
 binding = "SHARES"
-id = "HIER_KV_ID_EINTRAGEN"
+id = "69b9d3df0e9149828e35c2c7d0fdb837"
